@@ -555,4 +555,7 @@
     <string name="gesture_data_add_key">Araç çubuğu tuşunu ekle</string>
     <string name="gesture_data_no_known_dict">Arka planda toplama, yalnızca yerleşik olan veya &lt;a href=%s&gt;sözlük deposunda&lt;/a&gt; bulunan sözlüklerden gelen kelimeleri toplar. Şu anda etkin böyle bir sözlüğün yok.</string>
     <string name="gesture_data_swipe_o_scope">Hareket verilerini görselleştirme aracı: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
+    <string name="prefs_gemini_api_key">Gemini API Anahtarı</string>
+    <string name="prefs_gemini_system_prompt">Özel Çeviri Promptu</string>
+    <string name="ai_translate">AI Çeviri</string>
 </resources>

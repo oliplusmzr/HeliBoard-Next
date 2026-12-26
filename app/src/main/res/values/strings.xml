@@ -1319,6 +1319,8 @@ New dictionary:
     </string>
     <!-- Link text for gesture data visualization tool (parsed as HTML)
      string will probably be removed once data gathering is finished (end of 2026 latest) -->
+    <string name="gesture_data_swipe_o_scope">Swipe-O-Scope</string>
+
     <string name="prefs_gemini_api_key">Gemini API Key</string>
     <string name="prefs_gemini_system_prompt">Custom Translation Prompt</string>
     <string name="ai_translate">AI Translate</string>

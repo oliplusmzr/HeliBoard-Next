@@ -200,7 +200,7 @@ object AiTranslateBarController {
         val pillBg = colors.get(ColorType.FUNCTIONAL_KEY_BACKGROUND)
         val inputBg = colors.get(ColorType.KEY_BACKGROUND)
         val textColor = colors.get(ColorType.KEY_TEXT)
-        val accentColor = colors.get(ColorType.ACCENT)
+        val accentColor = colors.get(ColorType.TOOL_BAR_KEY_ENABLED_BACKGROUND)
 
         bar.setBackgroundColor(stripBg)
         btnClose.setTextColor(textColor)

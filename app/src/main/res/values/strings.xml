@@ -1322,8 +1322,6 @@ New dictionary:
     <string name="prefs_gemini_api_key">Gemini API Key</string>
     <string name="prefs_gemini_system_prompt">Custom Translation Prompt</string>
     <string name="ai_translate">AI Translate</string>
-</resources>
-
 
     <!-- new strings should go above the section for gesture data gathering -->
 </resources>

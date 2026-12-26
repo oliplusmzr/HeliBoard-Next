@@ -31,9 +31,11 @@ object GeminiTranslator {
 
     private const val MODEL_NAME = "gemini-3.1-flash-lite"
 
-    fun translate(
+        fun translate(
         context: Context,
         text: String,
+        sourceLang: String = "Türkçe",
+        targetLang: String = "İngilizce",
         onSuccess: (String) -> Unit,
         onError: (String) -> Unit
     ) {

@@ -20,6 +20,7 @@ import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.EmojiAltPhysicalKeyDetector
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.RichInputMethodManager
+import helium314.keyboard.latin.ai.AiTranslateBarController
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.common.InputPointers
 import helium314.keyboard.latin.common.WordBreakIterator
@@ -33,8 +34,6 @@ import helium314.keyboard.latin.utils.RecapitalizeMode
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.prefs
 import kotlin.math.abs
-import android.widget.Toast
-import helium314.keyboard.latin.ai.GeminiTranslator
 
 class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inputLogic: InputLogic) : KeyboardActionListener {
 
@@ -134,10 +133,12 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
                 return
             }
             KeyCode.AI_TRANSLATE -> {
-                handleAiTranslate()
+                inputLogic.finishInput()
+                AiTranslateBarController.toggle(latinIME, keyboardSwitcher.mainKeyboardView?.rootView)
                 return
             }
         }
+        if (AiTranslateBarController.onCodeInput(latinIME, primaryCode)) return
         if (Settings.getValues().mIsLocked && KeyCode.isIsBlockedWhenLocked(primaryCode))
             return
         val mkv = keyboardSwitcher.mainKeyboardView
@@ -160,7 +161,10 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         metaAfterCodeInput(primaryCode)
     }
 
-    override fun onTextInput(text: String?) = latinIME.onTextInput(text)
+    override fun onTextInput(text: String?) {
+        if (AiTranslateBarController.onTextInput(text)) return
+        latinIME.onTextInput(text)
+    }
 
     override fun onContent(content: InputContentInfoCompat) {
         val editorInfo = latinIME.currentInputEditorInfo
@@ -286,45 +290,6 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         if (!connection.hasSelection()) return
         inputLogic.finishInput()
         onCodeInput(KeyCode.DELETE, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
-    }
-
-    private fun handleAiTranslate() {
-        inputLogic.finishInput()
-        val ic = latinIME.currentInputConnection ?: return
-
-        val selectedText = ic.getSelectedText(0)?.toString()
-        val isSelection = !selectedText.isNullOrBlank()
-        val textToTranslate = if (isSelection) {
-            selectedText!!
-        } else {
-            ic.getTextBeforeCursor(1000, 0)?.toString().orEmpty()
-        }
-
-        if (textToTranslate.isBlank()) {
-            Toast.makeText(latinIME, "Çevrilecek metin yok", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        Toast.makeText(latinIME, "Çevriliyor...", Toast.LENGTH_SHORT).show()
-
-        GeminiTranslator.translate(
-            context = latinIME,
-            text = textToTranslate,
-            onSuccess = { translated ->
-                val currentIc = latinIME.currentInputConnection ?: return@translate
-                currentIc.beginBatchEdit()
-                if (isSelection) {
-                    currentIc.commitText(translated, 1)
-                } else {
-                    currentIc.deleteSurroundingText(textToTranslate.length, 0)
-                    currentIc.commitText(translated, 1)
-                }
-                currentIc.endBatchEdit()
-            },
-            onError = { error ->
-                Toast.makeText(latinIME, error, Toast.LENGTH_LONG).show()
-            }
-        )
     }
 
     override fun resetMetaState() {

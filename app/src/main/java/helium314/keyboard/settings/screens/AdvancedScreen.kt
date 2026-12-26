@@ -92,7 +92,6 @@ fun AdvancedSettingsScreen(
         if (BuildConfig.BUILD_TYPE != "nouserlib") SettingsWithoutKey.LOAD_GESTURE_LIB else null,
         Settings.PREF_GEMINI_API_KEY,
         Settings.PREF_GEMINI_SYSTEM_PROMPT
-    )
 
     )
     SearchSettingsScreen(

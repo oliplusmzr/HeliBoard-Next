@@ -33,6 +33,8 @@ import helium314.keyboard.latin.utils.RecapitalizeMode
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.prefs
 import kotlin.math.abs
+import android.widget.Toast
+import helium314.keyboard.latin.ai.GeminiTranslator
 
 class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inputLogic: InputLogic) : KeyboardActionListener {
 
@@ -129,6 +131,10 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
                 GestureDataGatheringSettings.tempDisableBackgroundGathering(latinIME.prefs())
                 BackgroundGatheringCache.clear()
                 latinIME.setGestureDataGatheringMode(latinIME.currentInputEditorInfo, false)
+                return
+            }
+            KeyCode.AI_TRANSLATE -> {
+                handleAiTranslate()
                 return
             }
         }
@@ -280,6 +286,45 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         if (!connection.hasSelection()) return
         inputLogic.finishInput()
         onCodeInput(KeyCode.DELETE, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
+    }
+
+    private fun handleAiTranslate() {
+        inputLogic.finishInput()
+        val ic = latinIME.currentInputConnection ?: return
+
+        val selectedText = ic.getSelectedText(0)?.toString()
+        val isSelection = !selectedText.isNullOrBlank()
+        val textToTranslate = if (isSelection) {
+            selectedText!!
+        } else {
+            ic.getTextBeforeCursor(1000, 0)?.toString().orEmpty()
+        }
+
+        if (textToTranslate.isBlank()) {
+            Toast.makeText(latinIME, "Çevrilecek metin yok", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        Toast.makeText(latinIME, "Çevriliyor...", Toast.LENGTH_SHORT).show()
+
+        GeminiTranslator.translate(
+            context = latinIME,
+            text = textToTranslate,
+            onSuccess = { translated ->
+                val currentIc = latinIME.currentInputConnection ?: return@translate
+                currentIc.beginBatchEdit()
+                if (isSelection) {
+                    currentIc.commitText(translated, 1)
+                } else {
+                    currentIc.deleteSurroundingText(textToTranslate.length, 0)
+                    currentIc.commitText(translated, 1)
+                }
+                currentIc.endBatchEdit()
+            },
+            onError = { error ->
+                Toast.makeText(latinIME, error, Toast.LENGTH_LONG).show()
+            }
+        )
     }
 
     override fun resetMetaState() {

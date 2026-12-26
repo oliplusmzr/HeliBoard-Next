@@ -1320,6 +1320,10 @@ New dictionary:
     <!-- Link text for gesture data visualization tool (parsed as HTML)
      string will probably be removed once data gathering is finished (end of 2026 latest) -->
     <string name="gesture_data_swipe_o_scope">Tool for visualizing gesture data: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
+    <string name="prefs_gemini_api_key">Gemini API Anahtarı</string>
+    <string name="prefs_gemini_system_prompt">Özel Çeviri Promptu</string>
+</resources>
+
 
     <!-- new strings should go above the section for gesture data gathering -->
 </resources>

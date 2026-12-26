@@ -290,6 +290,13 @@ fun createAdvancedSettings(context: Context) = listOf(
     Setting(context, SettingsWithoutKey.LOAD_GESTURE_LIB, R.string.load_gesture_library, R.string.load_gesture_library_summary) {
         LoadGestureLibPreference(it)
     },
+    Setting(context, Settings.PREF_GEMINI_API_KEY, R.string.prefs_gemini_api_key) { setting ->
+        TextInputPreference(setting, Defaults.PREF_GEMINI_API_KEY, "Google AI Studio API anahtarınız") { true }
+    },
+    Setting(context, Settings.PREF_GEMINI_SYSTEM_PROMPT, R.string.prefs_gemini_system_prompt) { setting ->
+        TextInputPreference(setting, Defaults.PREF_GEMINI_SYSTEM_PROMPT, "Çeviri tonunu ve kurallarını belirler") { true }
+    },
+
 )
 
 @Preview

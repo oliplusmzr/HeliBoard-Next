@@ -201,4 +201,6 @@ object Defaults {
     const val PREF_SAVE_SUBTYPE_PER_APP = false
     const val PREF_SPELLCHECK_SUGGEST = true
     const val PREF_SHOW_ONLY_TOOLBAR_WITH_HARDWARE_KEYBOARD = false
+    const val PREF_GEMINI_API_KEY = ""
+    const val PREF_GEMINI_SYSTEM_PROMPT = "Sen bir çevirmen değil, native bir konuşmacısın. Sana verilen Türkçe cümleyi dilbilgisi kurallarına boğulmadan, günlük hayatta/sokakta kullanıldığı en doğal ve samimi haliyle Amerikan İngilizcesine çevir."
 }

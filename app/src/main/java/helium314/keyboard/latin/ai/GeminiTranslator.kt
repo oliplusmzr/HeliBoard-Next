@@ -29,7 +29,7 @@ object GeminiTranslator {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
 
-    private const val MODEL_NAME = "gemini-2.5-flash"
+    private const val MODEL_NAME = "gemini-3.1-flash-lite"
 
     fun translate(
         context: Context,

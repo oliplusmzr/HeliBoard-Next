@@ -1079,6 +1079,28 @@ public class LatinIME extends InputMethodService implements
     public void onComputeInsets(InputMethodService.Insets outInsets) {
         super.onComputeInsets(outInsets);
         mKeyboardSwitcher.updateInsets(outInsets);
+        final MainKeyboardView mkv = mKeyboardSwitcher.getMainKeyboardView();
+        final View translateBar = mkv != null ? mkv.getRootView().findViewById(R.id.ai_translate_bar) : null;
+        if (translateBar != null && translateBar.getVisibility() == View.VISIBLE && translateBar.getHeight() > 0) {
+            final int[] loc = new int[2];
+            translateBar.getLocationInWindow(loc);
+            final int barTop = loc[1];
+            if (barTop < outInsets.visibleTopInsets) {
+                outInsets.visibleTopInsets = barTop;
+            }
+            if (barTop < outInsets.contentTopInsets) {
+                outInsets.contentTopInsets = barTop;
+            }
+            if (outInsets.touchableInsets == InputMethodService.Insets.TOUCHABLE_INSETS_REGION) {
+                outInsets.touchableRegion.op(
+                        loc[0],
+                        loc[1],
+                        loc[0] + translateBar.getWidth(),
+                        loc[1] + translateBar.getHeight(),
+                        android.graphics.Region.Op.UNION
+                );
+            }
+        }
     }
 
     public void startShowingInputView(final boolean needsToLoadKeyboard) {
